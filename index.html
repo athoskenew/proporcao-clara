@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Regra de Três Online: Calculadora de Proporção</title>
+  <meta name="description" content="Calcule regra de três direta ou inversa com três valores. Veja a fórmula, o resultado e exemplos de proporção sem enviar seus dados.">
+  <link rel="canonical" href="https://proporcao.191-252-92-53.sslip.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Regra de Três Online: Calculadora de Proporção">
+  <meta property="og:description" content="Calcule regra de três direta ou inversa com três valores. Veja a fórmula, o resultado e exemplos de proporção sem enviar seus dados.">
+  <meta property="og:url" content="https://proporcao.191-252-92-53.sslip.io/">
+  <link rel="stylesheet" href="/cetrel/tokens.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Proporção Clara — Regra de Três",
+    "url": "https://proporcao.191-252-92-53.sslip.io/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "pt-BR",
+    "description": "Calculadora estática de regra de três simples direta e inversa, 100% no navegador e sem envio de dados.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="/"><span class="brand__dot" aria-hidden="true"></span>Proporção Clara</a>
+      <div class="topbar__actions">
+        <a class="nav-link" href="#guias">Guias</a>
+        <button id="theme-toggle" class="btn-icon" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <h1>Regra de três online: calcule uma proporção</h1>
+      <p>Informe três valores, escolha o tipo de proporção e veja o cálculo do quarto.</p>
+    </div>
+
+    <section id="calculadora" class="app-grid" aria-label="Calculadora de regra de três">
+      <div class="card">
+        <div class="mode-bar" role="group" aria-label="Tipo de proporção">
+          <button id="mode-direta" class="mode-btn" type="button" aria-pressed="true">Direta</button>
+          <button id="mode-inversa" class="mode-btn" type="button" aria-pressed="false">Inversa</button>
+        </div>
+
+        <div class="fields-stack">
+          <div class="field">
+            <label id="lbl-a1" for="val-a1">A1 — Quantidade 1</label>
+            <input id="val-a1" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 4" aria-describedby="err-a1">
+            <div id="err-a1" class="field-error" role="alert"></div>
+          </div>
+          <div class="field">
+            <label id="lbl-b1" for="val-b1">B1 — Resultado correspondente</label>
+            <input id="val-b1" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 50" aria-describedby="err-b1">
+            <div id="err-b1" class="field-error" role="alert"></div>
+          </div>
+          <div class="field">
+            <label id="lbl-a2" for="val-a2">A2 — Quantidade 2</label>
+            <input id="val-a2" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 7" aria-describedby="err-a2">
+            <div id="err-a2" class="field-error" role="alert"></div>
+          </div>
+        </div>
+
+        <p id="inverse-note" class="inverse-note" hidden>A regra inversa só se aplica quando a condição principal permanece fixa — por exemplo, mesma tarefa com produtividade equivalente e trabalho paralelizável, ou mesma distância em velocidade constante, sem paradas.</p>
+
+        <div class="form-actions">
+          <button id="btn-exemplo" class="btn-secondary" type="button">Carregar exemplo</button>
+          <button id="btn-limpar" class="btn-secondary" type="button">Limpar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="result-panel" class="result-panel" aria-live="polite">
+          <span id="result-tag" class="result-panel__tag">Proporção direta</span>
+          <p id="result-value" class="result-panel__value">Aguardando os 3 valores</p>
+          <div id="result-formula" class="result-panel__formula">x = (B1 × A2) ÷ A1</div>
+          <p id="result-note" class="result-panel__note">Preencha A1, B1 e A2 com valores positivos para calcular x (ou clique em "Carregar exemplo").</p>
+        </div>
+        <p class="example-hint"><strong>Exemplos rápidos:</strong> direta — 4 cadernos custam R$ 50,00, logo 7 custariam 50 × 7 ÷ 4 = R$ 87,50 (com preço unitário constante); inversa — 5 pessoas fazem uma tarefa em 18 dias, logo 6 pessoas levariam 5 × 18 ÷ 6 = 15 dias (sob produtividade equivalente).</p>
+        <p class="privacy-note">Os valores digitados são calculados apenas no seu navegador e não são enviados pelo código da calculadora (a hospedagem pode manter logs técnicos de acesso, como IP).</p>
+      </div>
+    </section>
+
+    <section id="guias" class="section" aria-labelledby="guias-titulo">
+      <h2 id="guias-titulo">Guias práticos de regra de três</h2>
+      <div class="guides-grid">
+        <a class="guide-card" href="/como-calcular-preco-por-quantidade-regra-de-tres/">
+          <strong>Como calcular preço por quantidade com regra de três</strong>
+          <span>Encontre o valor por unidade e estime o preço proporcional de outra quantidade.</span>
+          <span class="guide-cta">Ler guia →</span>
+        </a>
+        <a class="guide-card" href="/regra-de-tres-inversa-como-calcular-tempo-de-trabalho/">
+          <strong>Regra de três inversa: como calcular tempo de trabalho</strong>
+          <span>Veja a fórmula de produto constante com exemplo de equipe e dias e seus limites.</span>
+          <span class="guide-cta">Ler guia →</span>
+        </a>
+        <a class="guide-card" href="/como-ajustar-receita-para-mais-porcoes-regra-de-tres/">
+          <strong>Como ajustar uma receita para mais porções</strong>
+          <span>Calcule o fator de escala para redimensionar ingredientes de 4 para 6 ou 2 porções.</span>
+          <span class="guide-cta">Ler guia →</span>
+        </a>
+        <a class="guide-card" href="/como-identificar-regra-de-tres-direta-ou-inversa/">
+          <strong>Como identificar se a regra de três é direta ou inversa</strong>
+          <span>Teste o sentido da mudança antes de escolher a fórmula certa.</span>
+          <span class="guide-cta">Ler guia →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sobre-titulo">
+      <h2 id="sobre-titulo">Como funciona e limites da regra de três simples</h2>
+      <p class="callout-honest">A regra de três simples encontra um quarto valor a partir de três valores proporcionais; escolha direta ou inversa conforme a relação entre as grandezas. A conta assume proporção constante com valores positivos e não infere descontos por faixa, impostos, frete, desperdício ou produtividade desigual.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer__inner">
+      <span>Proporção Clara — Regra de três local no navegador</span>
+      <nav class="footer__links" aria-label="Links úteis">
+        <a href="/como-calcular-preco-por-quantidade-regra-de-tres/">Preço por quantidade</a>
+        <a href="/regra-de-tres-inversa-como-calcular-tempo-de-trabalho/">Regra inversa</a>
+        <a href="/como-ajustar-receita-para-mais-porcoes-regra-de-tres/">Ajustar receita</a>
+        <a href="/como-identificar-regra-de-tres-direta-ou-inversa/">Direta ou inversa</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>
