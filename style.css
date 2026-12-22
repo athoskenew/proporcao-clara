@@ -550,3 +550,14 @@ footer {
 @media print {
   .kc-more, .kc-footer-wrap { display: none !important; }
 }
+
+/* P2 mobile fold tune */
+@media (max-width: 640px) {
+  .topbar__inner, .site-header .header-inner { min-height: 46px; padding-top: 2px; padding-bottom: 2px; }
+  main { padding-top: 8px; }
+  .hero { margin-bottom: 6px; padding-top: 2px; padding-bottom: 2px; }
+  .hero h1 { font-size: 1.2rem; margin-bottom: 2px; }
+  .hero p, .hero .lead { font-size: 0.84rem; margin-bottom: 4px; }
+  .mode-tabs, .tabs { margin-bottom: 6px; }
+  .calc-card, .card { padding-top: 10px; }
+}
