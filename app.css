@@ -1,0 +1,4 @@
+/* Proporção Clara 2.0.0 — só o que esta ferramenta tem de próprio; o comum está em kit.css. */
+.xbox > div { min-height: 48px; border-radius: 12px; border: 2px dashed var(--k); color: var(--k-ink); display: grid; place-items: center; font: 700 22px/1 var(--ct-font-display); }
+@media (hover: hover) and (pointer: fine) { .xbox > div { min-height: 44px; } }
+.row2 { align-items: end; }

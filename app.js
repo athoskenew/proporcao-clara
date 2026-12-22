@@ -54,32 +54,15 @@
     return;
   }
 
-  // Theme toggle (memory only)
-  var themeBtn = document.getElementById('theme-toggle');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
-      var cur = document.documentElement.getAttribute('data-ct-theme') === 'dark' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-ct-theme', cur === 'dark' ? 'light' : 'dark');
-    });
-  }
-
   var elA1 = document.getElementById('val-a1');
   if (!elA1) return;
   var elB1 = document.getElementById('val-b1');
   var elA2 = document.getElementById('val-a2');
-  var lblA1 = document.getElementById('lbl-a1');
-  var lblB1 = document.getElementById('lbl-b1');
-  var lblA2 = document.getElementById('lbl-a2');
-  var errA1 = document.getElementById('err-a1');
-  var errB1 = document.getElementById('err-b1');
-  var errA2 = document.getElementById('err-a2');
-  var btnDireta = document.getElementById('mode-direta');
-  var btnInversa = document.getElementById('mode-inversa');
+  var modo = document.getElementById('modo');
   var inverseNote = document.getElementById('inverse-note');
   var btnExample = document.getElementById('btn-exemplo');
   var btnClear = document.getElementById('btn-limpar');
 
-  var resPanel = document.getElementById('result-panel');
   var resTag = document.getElementById('result-tag');
   var resValue = document.getElementById('result-value');
   var resFormula = document.getElementById('result-formula');
@@ -95,18 +78,14 @@
 
   function updateLabels() {
     if (mode === 'direta') {
-      lblA1.textContent = 'A1 — Quantidade 1';
-      lblB1.textContent = 'B1 — Resultado correspondente';
-      lblA2.textContent = 'A2 — Quantidade 2';
-      btnDireta.setAttribute('aria-pressed', 'true');
-      btnInversa.setAttribute('aria-pressed', 'false');
+      elA1.setAttribute('label', 'A1 — Quantidade 1');
+      elB1.setAttribute('label', 'B1 — Resultado correspondente');
+      elA2.setAttribute('label', 'A2 — Quantidade 2');
       inverseNote.hidden = true;
     } else {
-      lblA1.textContent = 'A1 — Pessoas (grandeza 1)';
-      lblB1.textContent = 'B1 — Dias (grandeza inversa)';
-      lblA2.textContent = 'A2 — Nova quantidade (grandeza 1)';
-      btnDireta.setAttribute('aria-pressed', 'false');
-      btnInversa.setAttribute('aria-pressed', 'true');
+      elA1.setAttribute('label', 'A1 — Pessoas (grandeza 1)');
+      elB1.setAttribute('label', 'B1 — Dias (grandeza inversa)');
+      elA2.setAttribute('label', 'A2 — Nova quantidade');
       inverseNote.hidden = false;
     }
   }
@@ -118,11 +97,8 @@
 
     var allEmpty = !rawA1.trim() && !rawB1.trim() && !rawA2.trim();
     if (allEmpty) {
-      [elA1, elB1, elA2].forEach(function (el) { el.setAttribute('aria-invalid', 'false'); });
-      errA1.textContent = '';
-      errB1.textContent = '';
-      errA2.textContent = '';
-      resPanel.className = 'result-panel';
+      [elA1, elB1, elA2].forEach(function (el) { Kit.error(el, ''); });
+      Kit.show({ mode: mode });
       resTag.textContent = mode === 'direta' ? 'Proporção direta' : 'Proporção inversa';
       resValue.textContent = 'Aguardando os 3 valores';
       resFormula.textContent = mode === 'direta' ? 'x = (B1 × A2) ÷ A1' : 'x = (A1 × B1) ÷ A2';
@@ -137,30 +113,27 @@
     var pA2 = parseNumber(rawA2);
 
     var checks = [
-      { el: elA1, err: errA1, p: pA1, name: 'A1' },
-      { el: elB1, err: errB1, p: pB1, name: 'B1' },
-      { el: elA2, err: errA2, p: pA2, name: 'A2' }
+      { el: elA1, p: pA1, name: 'A1' },
+      { el: elB1, p: pB1, name: 'B1' },
+      { el: elA2, p: pA2, name: 'A2' }
     ];
 
     var hasErr = false;
     var missing = [];
     checks.forEach(function (c) {
       if (c.p.ok) {
-        c.el.setAttribute('aria-invalid', 'false');
-        c.err.textContent = '';
+        Kit.error(c.el, '');
       } else if (c.p.reason === 'empty') {
-        c.el.setAttribute('aria-invalid', 'false');
-        c.err.textContent = '';
+        Kit.error(c.el, '');
         missing.push(c.name);
       } else {
-        c.el.setAttribute('aria-invalid', 'true');
-        c.err.textContent = errorText(c.p.reason);
+        Kit.error(c.el, errorText(c.p.reason));
         hasErr = true;
       }
     });
 
+    if (hasErr || missing.length) Kit.show({ mode: mode });
     if (hasErr) {
-      resPanel.className = 'result-panel result-panel--error';
       resTag.textContent = 'Verifique as entradas';
       resValue.textContent = 'Sem resultado';
       resFormula.textContent = mode === 'direta' ? 'x = (B1 × A2) ÷ A1' : 'x = (A1 × B1) ÷ A2';
@@ -169,7 +142,6 @@
     }
 
     if (missing.length > 0) {
-      resPanel.className = 'result-panel';
       resTag.textContent = mode === 'direta' ? 'Proporção direta' : 'Proporção inversa';
       resValue.textContent = 'Falta preencher ' + missing.join(', ');
       resFormula.textContent = mode === 'direta' ? 'x = (B1 × A2) ÷ A1' : 'x = (A1 × B1) ÷ A2';
@@ -179,15 +151,13 @@
 
     var calc = computeRuleOfThree(mode, pA1.value, pB1.value, pA2.value);
     if (!calc.ok) {
-      resPanel.className = 'result-panel result-panel--error';
       resTag.textContent = 'Resultado fora do limite';
       resValue.textContent = 'Sem resultado';
       resFormula.textContent = 'Resultado excede o limite numérico seguro.';
       resNote.textContent = 'Reduza a ordem de grandeza dos valores informados.';
       return;
     }
-
-    resPanel.className = 'result-panel';
+    Kit.show({ mode: mode, a1: pA1.value, b1: pB1.value, a2: pA2.value, x: calc.x, approx: calc.isApprox });
     resTag.textContent = mode === 'direta' ? 'Resultado — Proporção direta' : 'Resultado — Proporção inversa';
     resValue.textContent = (calc.isApprox ? 'x ≈ ' : 'x = ') + fmt(calc.x);
     if (mode === 'direta') {
@@ -201,13 +171,8 @@
     }
   }
 
-  btnDireta.addEventListener('click', function () {
-    mode = 'direta';
-    updateLabels();
-    render();
-  });
-  btnInversa.addEventListener('click', function () {
-    mode = 'inversa';
+  modo.addEventListener('change', function () {
+    mode = modo.value;
     updateLabels();
     render();
   });
