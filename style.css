@@ -561,3 +561,12 @@ footer {
   .mode-tabs, .tabs { margin-bottom: 6px; }
   .calc-card, .card { padding-top: 10px; }
 }
+
+/* P2 exact mobile fold fix */
+@media (max-width: 640px) {
+  .intro, .page-head { margin-bottom: 6px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  .intro p, .page-head p { display: none; }
+  .intro h1, .page-head h1 { font-size: 1.15rem !important; margin: 0 0 2px !important; }
+  .mode-bar { margin-bottom: 8px !important; }
+  .card { padding: 10px 12px !important; }
+}
