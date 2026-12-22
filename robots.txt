@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://proporcao.191-252-92-53.sslip.io/sitemap.xml
+Sitemap: https://ferramentasonline.site/proporcao/sitemap.xml
